@@ -27,6 +27,7 @@ const GardenPaymentSummarySchema = z
     paymentId: GardenPaymentIdSchema,
     state: GardenPaymentStateSchema,
     isGift: z.boolean(),
+    payerEmail: z.email().nullable().optional(),
     invitationEmailStatus: GardenPaymentInvitationStatusSchema,
     createdAt: GardenPaymentTimestampSchema,
     paidAt: GardenPaymentTimestampSchema.nullable(),
