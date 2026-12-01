@@ -80,18 +80,28 @@ export {
 
 export {
   CreateGardenPaymentRequestSchema,
-  CreateGardenGiftPaymentRequestSchema,
   GardenPaymentIdParamsSchema,
   GardenPaymentResponseSchema,
   CurrentGardenPaymentResponseSchema,
 } from './routes/payments/garden-payment.schema.js';
 export type {
   CreateGardenPaymentRequest,
-  CreateGardenGiftPaymentRequest,
   GardenPaymentIdParams,
   GardenPaymentResponse,
   CurrentGardenPaymentResponse,
 } from './routes/payments/garden-payment.schema.js';
+export {
+  CreateGardenGiftPaymentRequestSchema,
+  GardenGiftHistoryQuerySchema,
+  GardenGiftHistoryItemSchema,
+  GardenGiftHistoryResponseSchema,
+} from './routes/payments/garden-gift-payment.schema.js';
+export type {
+  CreateGardenGiftPaymentRequest,
+  GardenGiftHistoryQuery,
+  GardenGiftHistoryItem,
+  GardenGiftHistoryResponse,
+} from './routes/payments/garden-gift-payment.schema.js';
 
 export { ProfileOwnerResponseSchema } from './routes/profile/profile-get.schema.js';
 export type { ProfileOwnerResponse } from './routes/profile/profile-get.schema.js';
