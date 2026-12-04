@@ -66,7 +66,11 @@ export type {
   AvatarCleanupJob,
 } from './avatar-work.types.js';
 export { ownershipVerificationStatuses } from './ownership-verification.types.js';
-export type { OwnershipVerificationStatus } from './ownership-verification.types.js';
+export type {
+  OwnershipVerificationPoint,
+  OwnershipVerificationResult,
+  OwnershipVerificationStatus,
+} from './ownership-verification.types.js';
 export type {
   TransformerType,
   TransformerAdditionalProps,
@@ -86,5 +90,3 @@ export type {
   GardenPaymentProviderKind,
   GardenPaymentRecipientEmail,
 } from './garden-payment.types.js';
-export type { OwnershipVerificationPoint } from '../schemas/models/ownership-verification-point.schema.js';
-export type { OwnershipVerificationResult } from '../schemas/models/ownership-verification-result.schema.js';

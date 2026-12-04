@@ -5,7 +5,3 @@ export const OwnershipVerificationPointSchema = z.object({
   status: z.enum(ownershipVerificationStatuses),
   error: z.string().optional(),
 });
-
-export type OwnershipVerificationPoint = z.infer<
-  typeof OwnershipVerificationPointSchema
->;

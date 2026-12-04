@@ -77,9 +77,11 @@ export {
   GardenPaymentSchema,
 } from './models/garden-payment.schema.js';
 export { OwnershipVerificationPointSchema } from './models/ownership-verification-point.schema.js';
-export type { OwnershipVerificationPoint } from './models/ownership-verification-point.schema.js';
 export { OwnershipVerificationResultSchema } from './models/ownership-verification-result.schema.js';
-export type { OwnershipVerificationResult } from './models/ownership-verification-result.schema.js';
+export type {
+  OwnershipVerificationPoint,
+  OwnershipVerificationResult,
+} from '../types/ownership-verification.types.js';
 
 export {
   CreateGardenPaymentRequestSchema,

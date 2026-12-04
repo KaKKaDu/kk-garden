@@ -10,7 +10,3 @@ export const OwnershipVerificationResultSchema = z.object({
   signatureProofVerified: OwnershipVerificationPointSchema,
   visualisationVerified: OwnershipVerificationPointSchema,
 });
-
-export type OwnershipVerificationResult = z.infer<
-  typeof OwnershipVerificationResultSchema
->;
