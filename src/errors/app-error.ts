@@ -12,18 +12,18 @@ export class AppError extends Error {
   context?: DataObject;
   error?: Error;
 
+  constructor({ status, message, context, error }: AppErrorConfig) {
+    super(message);
+    this.status = status;
+    this.context = context;
+    this.error = error;
+  }
+
   get isServer(): boolean {
     return !!(this.status && this.status >= 500 && this.status < 600);
   }
 
   get isClient(): boolean {
     return !!(this.status && this.status >= 400 && this.status < 500);
-  }
-
-  constructor({ status, message, context, error }: AppErrorConfig) {
-    super(message);
-    this.status = status;
-    this.context = context;
-    this.error = error;
   }
 }

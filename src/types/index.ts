@@ -49,7 +49,7 @@ export type {
   SpritesheetSetsObject,
 } from './spritesheet-element.types.js';
 export { isSpritesheetSetKey } from './spritesheet-element.types.js';
-export { type ErrorResponse } from './route-responses.types.js';
+export { type ErrorResponse } from './error.types.js';
 export type {
   GridConstantsDto,
   GardenGridConstantsDto,
