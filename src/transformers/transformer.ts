@@ -1,8 +1,8 @@
-import type { Nullable } from '../types/index.js';
 import type {
+  Nullable,
   TransformerAdditionalProps,
   TransformerType,
-} from '../types/transformer.types.js';
+} from '../types/index.js';
 
 export abstract class Transformer<
   Type,

@@ -44,20 +44,12 @@ class GardenDrawDataTransformer extends Transformer<
   fromDto(dto: GardenDrawDataDto): GardenDrawData {
     const tiles = dto.staticData.tiles;
     const stones = dto.staticData.stones;
-    const trees = dto.animatedData.trees
-      .map((tree) => {
-        return spriteDataTransformer.fromDto(tree, {
-          sets: dto.animatedData.spritesheetSets,
-        });
-      })
-      .filter(Boolean) as SpriteData[];
-    const bushes = dto.animatedData.bushes
-      .map((bush) => {
-        return spriteDataTransformer.fromDto(bush, {
-          sets: dto.animatedData.spritesheetSets,
-        });
-      })
-      .filter(Boolean) as SpriteData[];
+    const { spritesheetSets } = dto.animatedData;
+    const trees = this.restoreSprites(dto.animatedData.trees, spritesheetSets);
+    const bushes = this.restoreSprites(
+      dto.animatedData.bushes,
+      spritesheetSets
+    );
 
     return {
       tile: tiles,
@@ -65,6 +57,15 @@ class GardenDrawDataTransformer extends Transformer<
       trees: trees,
       bushes: bushes,
     };
+  }
+
+  private restoreSprites(
+    sprites: SpriteDataDto[],
+    sets: SpritesheetSetsObject
+  ): SpriteData[] {
+    return sprites
+      .map((sprite) => spriteDataTransformer.fromDto(sprite, { sets }))
+      .filter(Boolean) as SpriteData[];
   }
 }
 

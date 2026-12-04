@@ -4,12 +4,10 @@ import type {
   SpriteData,
   SpriteDataDto,
   SpritesheetSetsObject,
-} from '../types/index.js';
-import { AnimatedSprite } from '../spritesheet-set/index.js';
-import type {
   TransformerAdditionalProps,
   TransformerType,
-} from '../types/transformer.types.js';
+} from '../types/index.js';
+import { AnimatedSprite } from '../spritesheet-set/index.js';
 
 type SpriteDataTransformerProps = TransformerAdditionalProps<
   undefined,
