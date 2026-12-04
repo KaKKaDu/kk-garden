@@ -1,4 +1,4 @@
-import type { GridConstantsDto } from '../types/constants.types.js';
+import type { GridConstantsDto } from '../types/index.js';
 
 export class GridConstants {
   private readonly size: number;

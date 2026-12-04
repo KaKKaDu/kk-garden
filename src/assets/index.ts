@@ -4,4 +4,4 @@ export {
   type SpritesheetAssetKey,
   isSpritesheetAssetKey,
   getSpritesheetAsset,
-} from './asssets-map.js';
+} from './assets-map.js';

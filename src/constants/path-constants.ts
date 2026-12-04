@@ -7,7 +7,6 @@ export type PathMetrics = {
   paths: number;
   maxLength: number;
   minLength: number;
-  maxTurns: number;
 };
 
 export class PathConstants {
