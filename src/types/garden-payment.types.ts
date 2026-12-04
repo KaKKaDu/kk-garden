@@ -1,11 +1,11 @@
 import type { FromZod } from './common.types.js';
 import type {
-  GardenPaymentProviderKindSchema,
   GardenPaymentInvitationStatusSchema,
+  GardenPaymentProviderKindSchema,
   GardenPaymentRecipientEmailSchema,
   GardenPaymentSchema,
   GardenPaymentStateSchema,
-} from '../schemas/models/garden-payment.schema.js';
+} from '../schemas/index.js';
 
 export type GardenPayment = FromZod<typeof GardenPaymentSchema>;
 export type GardenPaymentState = FromZod<typeof GardenPaymentStateSchema>;

@@ -7,6 +7,11 @@ import {
   GardenPaymentTimestampSchema,
 } from '../../models/garden-payment.schema.js';
 import { GardenPaymentIdSchema } from '../../models/id.schemas.js';
+import {
+  paginationQueryShape,
+  paginationResponseShape,
+  refinePaginationOffset,
+} from '../../models/pagination.schema.js';
 
 export const CreateGardenGiftPaymentRequestSchema = z
   .object({
@@ -16,24 +21,10 @@ export const CreateGardenGiftPaymentRequestSchema = z
 
 export const GardenGiftHistoryQuerySchema = z
   .object({
-    page: z.coerce
-      .number()
-      .int()
-      .min(1)
-      .max(Number.MAX_SAFE_INTEGER)
-      .default(1),
-    pageSize: z.coerce.number().int().min(1).max(50).default(50),
+    ...paginationQueryShape,
   })
   .strict()
-  .superRefine(({ page, pageSize }, context): void => {
-    if (!Number.isSafeInteger((page - 1) * pageSize)) {
-      context.addIssue({
-        code: 'custom',
-        message: 'Pagination offset exceeds the safe integer range',
-        path: ['page'],
-      });
-    }
-  });
+  .superRefine(refinePaginationOffset);
 
 export const GardenGiftHistoryItemSchema = z
   .object({
@@ -49,9 +40,7 @@ export const GardenGiftHistoryItemSchema = z
 export const GardenGiftHistoryResponseSchema = z
   .object({
     items: z.array(GardenGiftHistoryItemSchema),
-    page: z.number().int().min(1),
-    pageSize: z.number().int().min(1).max(50),
-    hasNextPage: z.boolean(),
+    ...paginationResponseShape,
   })
   .strict();
 

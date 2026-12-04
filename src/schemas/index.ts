@@ -66,8 +66,10 @@ export { SignatureSchema } from './models/signature.schema.js';
 export { OwnershipSchema } from './models/ownership.schema.js';
 export { GardenShareRequestSchema } from './models/garden-share-request.schema.js';
 export { GardenShareGrantSchema } from './models/garden-share-grant.schema.js';
-export type { GardenShareRequest } from './models/garden-share-request.schema.js';
-export type { GardenShareGrant } from './models/garden-share-grant.schema.js';
+export type {
+  GardenShareGrant,
+  GardenShareRequest,
+} from '../types/garden-sharing.types.js';
 export {
   GardenPaymentStateSchema,
   GardenPaymentInvitationStatusSchema,

@@ -10,6 +10,11 @@ import {
   ProfileLookupCodeSchema,
 } from '../../models/profile.schema.js';
 import { ProfileLookupCardResponseSchema } from '../profile/profile-lookup-card.schema.js';
+import {
+  paginationQueryShape,
+  paginationResponseShape,
+  refinePaginationOffset,
+} from '../../models/pagination.schema.js';
 
 export const GardenShareDirectionSchema = z.enum(['incoming', 'outgoing']);
 
@@ -41,24 +46,10 @@ export const GardenShareGrantIdParamsSchema = z
 export const GardenShareListQuerySchema = z
   .object({
     direction: GardenShareDirectionSchema,
-    page: z.coerce
-      .number()
-      .int()
-      .min(1)
-      .max(Number.MAX_SAFE_INTEGER)
-      .default(1),
-    pageSize: z.coerce.number().int().min(1).max(50).default(50),
+    ...paginationQueryShape,
   })
   .strict()
-  .superRefine(({ page, pageSize }, context): void => {
-    if (!Number.isSafeInteger((page - 1) * pageSize)) {
-      context.addIssue({
-        code: 'custom',
-        message: 'Pagination offset exceeds the safe integer range',
-        path: ['page'],
-      });
-    }
-  });
+  .superRefine(refinePaginationOffset);
 
 export const GardenShareListEntrySchema = z
   .object({
@@ -72,9 +63,7 @@ export const GardenShareListEntrySchema = z
 export const GardenShareListResponseSchema = z
   .object({
     items: z.array(GardenShareListEntrySchema),
-    page: z.number().int().min(1),
-    pageSize: z.number().int().min(1).max(50),
-    hasNextPage: z.boolean(),
+    ...paginationResponseShape,
   })
   .strict();
 
