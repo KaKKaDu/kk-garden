@@ -30,12 +30,13 @@ receive a garden, and sharing lets a person see the garden of someone else.
 **Payment.** Each payment has a recipient, and it is either the payer's own or a gift to someone
 else's email address.
 
-| State      | Meaning                           |
-| ---------- | --------------------------------- |
-| `pending`  | Created, waiting for confirmation |
-| `paid`     | Confirmed                         |
-| `failed`   | Not completed                     |
-| `refunded` | The money was returned            |
+| State            | Meaning                                                               |
+| ---------------- | --------------------------------------------------------------------- |
+| `pending`        | Created, waiting for confirmation                                     |
+| `paid`           | Confirmed                                                             |
+| `failed`         | Not completed                                                         |
+| `refunded`       | The money was returned                                                |
+| `garden_deleted` | The gifted garden was used, then deleted with the recipient's account |
 
 A garden can be assigned to a user only if there is a paid payment that has not been used yet. When
 the garden is assigned, the payment is linked to it, so it cannot be used again. For a gift, the
@@ -72,3 +73,7 @@ personal place becomes more meaningful when it can be given as a present or show
 
 - Payments can currently be confirmed only with a test provider. No real payment provider is connected.
 - A list page holds at most 50 items.
+- A used gift is never given back. When its recipient deletes their account, the gift becomes
+  `garden_deleted` and can never be claimed again, even by a new account with the same email. It is no
+  longer counted as paid, so that email can get a new garden only through a new payment. The gift stays
+  in the giver's gift history. An unused gift stays available for that email.

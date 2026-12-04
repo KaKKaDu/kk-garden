@@ -10,6 +10,7 @@ export const GardenPaymentStateSchema = z.enum([
   'paid',
   'failed',
   'refunded',
+  'garden_deleted',
 ]);
 
 export const GardenPaymentInvitationStatusSchema = z.enum([
