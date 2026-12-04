@@ -1,16 +1,14 @@
 import {
   isSpritesheetSetKey,
   type Nullable,
+  type SpritesheetElement,
+  type SpritesheetInit,
+  type SpritesheetPath,
+  type SpritesheetSetDto,
+  type SpritesheetSetKey,
   type WithId,
 } from '../types/index.js';
-import type {
-  SpritesheetElement,
-  SpritesheetInit,
-  SpritesheetPath,
-  SpritesheetSetKey,
-} from '../types/index.js';
 import { type DensityPick, densityPick } from './density-pick.js';
-import type { SpritesheetSetDto } from '../types/spritesheet-element.types.js';
 
 export class SpritesheetSet<Tile extends string> {
   private map: Map<Tile, SpritesheetElement> = new Map<

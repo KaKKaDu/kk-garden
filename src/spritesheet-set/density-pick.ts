@@ -31,7 +31,6 @@ export const densityPick = <Data>(
     }
   }
 
-  // fallback (should theoretically never happen)
   return {
     data: entries[entries.length - 1][1],
     key: entries[entries.length - 1][0],

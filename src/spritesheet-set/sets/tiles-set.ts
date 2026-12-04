@@ -6,7 +6,7 @@ const tileMeasures = {
   height: 32,
 } as const;
 
-const tilesSpreadsheetMap = {
+const tilesSpritesheetMap = {
   'grass-full-tile': {
     x: 0,
     y: 0,
@@ -42,12 +42,6 @@ const tilesSpreadsheetMap = {
     y: 0,
     ...tileMeasures,
   },
-  // kinda useless
-  // 'path-7': {
-  //   x: 224,
-  //   y: 0,
-  //   ...tileMeasures,
-  // },
   'path-8': {
     x: 256,
     y: 0,
@@ -158,12 +152,6 @@ const tilesSpreadsheetMap = {
     y: 0,
     ...tileMeasures,
   },
-  // kinda useless
-  // 'path-30': {
-  //   x: 960,
-  //   y: 0,
-  //   ...tileMeasures,
-  // },
   'path-31': {
     x: 992,
     y: 0,
@@ -249,20 +237,15 @@ const tilesSpreadsheetMap = {
     y: 0,
     ...tileMeasures,
   },
-  'path-48': {
-    x: 1536,
-    y: 0,
-    ...tileMeasures,
-  },
 } as const;
 
 export type TileSpritesheetElementKey = Extract<
-  keyof typeof tilesSpreadsheetMap,
+  keyof typeof tilesSpritesheetMap,
   string
 >;
 
 export type TilePathSpritesheetElementKey = Extract<
-  keyof typeof tilesSpreadsheetMap,
+  keyof typeof tilesSpritesheetMap,
   `path-${string}`
 >;
 
@@ -410,7 +393,7 @@ export const pathTilesDirections = {
 const tilesSpritesheetSet: SpritesheetInit<TileSpritesheetElementKey> = {
   spritesheetKey: 'tiles-set',
   spritesheetPath: 'tiles-spritesheet',
-  spritesheetMap: tilesSpreadsheetMap,
+  spritesheetMap: tilesSpritesheetMap,
 };
 
 export const TilesSpritesheetSet =

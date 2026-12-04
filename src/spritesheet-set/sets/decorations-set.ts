@@ -137,12 +137,12 @@ const decorationsSpritesheetMap = {
   },
 } as const satisfies SpritesheetObject;
 
-export type DecorationSpreadsheetElementKey = Extract<
+export type DecorationSpritesheetElementKey = Extract<
   keyof typeof decorationsSpritesheetMap,
   string
 >;
 
-const decorationsSpritesheetSet: SpritesheetInit<DecorationSpreadsheetElementKey> =
+const decorationsSpritesheetSet: SpritesheetInit<DecorationSpritesheetElementKey> =
   {
     spritesheetKey: 'decorations-set',
     spritesheetPath: 'decorations-spritesheet',
@@ -150,6 +150,6 @@ const decorationsSpritesheetSet: SpritesheetInit<DecorationSpreadsheetElementKey
   };
 
 export const DecorationsSpritesheetSet =
-  new SpritesheetSet<DecorationSpreadsheetElementKey>(
+  new SpritesheetSet<DecorationSpritesheetElementKey>(
     decorationsSpritesheetSet
   );

@@ -1,10 +1,10 @@
 import { SpritesheetSet } from '../spritesheet-set.js';
-import type { AnimatedSpriteDto } from '../../types/animated-sprite.types.js';
 import type {
+  AnimatedSpriteDto,
+  Nullable,
   SpritesheetSetDto,
   SpritesheetSetsObject,
-} from '../../types/spritesheet-element.types.js';
-import type { Nullable } from '../../types/index.js';
+} from '../../types/index.js';
 
 export class AnimatedSprite<Tile extends string> {
   public readonly key: string;

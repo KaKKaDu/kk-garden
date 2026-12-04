@@ -1,7 +1,7 @@
 export { SpritesheetSet } from './spritesheet-set.js';
 export {
   DecorationsSpritesheetSet,
-  type DecorationSpreadsheetElementKey,
+  type DecorationSpritesheetElementKey,
 } from './sets/decorations-set.js';
 export {
   TilesSpritesheetSet,

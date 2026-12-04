@@ -3,7 +3,7 @@ import { AnimatedSpriteSet } from '../../animated-sprite/animated-sprite-set.js'
 import { simpleBushSprite } from './simple-bush/simple-bush-sprite.js';
 
 const bushesAnimatedSpriteSetMap = {
-  'regular-tree': {
+  'simple-bush': {
     sprite: simpleBushSprite,
     density: 20,
   },
