@@ -1,9 +1,11 @@
-import {
-  type CellSchema,
-  type CoordinatesSchema,
+import type { z } from 'zod';
+import type {
+  CellSchema,
+  CoordinatesSchema,
   SizeMeasuresSchema,
 } from '../schemas/index.js';
-import { z } from 'zod';
+
+export const directions = ['top', 'right', 'bottom', 'left'] as const;
 
 export type Nullable<T> = T | null | undefined;
 
@@ -14,8 +16,6 @@ export type Coordinates = FromZod<typeof CoordinatesSchema>;
 export type SizeMeasures = FromZod<typeof SizeMeasuresSchema>;
 
 export type Cell = FromZod<typeof CellSchema>;
-
-export const directions = ['top', 'right', 'bottom', 'left'] as const;
 
 export type Direction = (typeof directions)[number];
 

@@ -1,4 +1,3 @@
-// model exports
 export {
   GridDrawerElementIdSchema,
   SignatureIdSchema,
@@ -77,6 +76,10 @@ export {
   GardenPaymentTimestampSchema,
   GardenPaymentSchema,
 } from './models/garden-payment.schema.js';
+export { OwnershipVerificationPointSchema } from './models/ownership-verification-point.schema.js';
+export type { OwnershipVerificationPoint } from './models/ownership-verification-point.schema.js';
+export { OwnershipVerificationResultSchema } from './models/ownership-verification-result.schema.js';
+export type { OwnershipVerificationResult } from './models/ownership-verification-result.schema.js';
 
 export {
   CreateGardenPaymentRequestSchema,
@@ -177,13 +180,6 @@ export type {
   DeleteAccountResponse,
 } from './routes/account/delete-account.schema.js';
 
-// verification schemas
-export { OwnershipVerificationPointSchema } from './models/ownership-verification-point.schema.js';
-export type { OwnershipVerificationPoint } from './models/ownership-verification-point.schema.js';
-export { OwnershipVerificationResultSchema } from './models/ownership-verification-result.schema.js';
-export type { OwnershipVerificationResult } from './models/ownership-verification-result.schema.js';
-
-// route exports
 export {
   GenerateRootResponseSchema,
   GenerateRootQueryStringSchema,

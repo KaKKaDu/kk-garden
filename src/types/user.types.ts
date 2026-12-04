@@ -1,5 +1,5 @@
 import type { FromZod } from './common.types.js';
-import { UserSchema } from '../schemas/index.js';
+import type { UserSchema } from '../schemas/index.js';
 
 export const userRoles = ['admin', 'user'] as const;
 

@@ -5,7 +5,7 @@ import type {
   FromZod,
   WithDensity,
 } from './common.types.js';
-import {
+import type {
   AnimatedSpriteDtoSchema,
   SpriteDataDtoSchema,
 } from '../schemas/index.js';
