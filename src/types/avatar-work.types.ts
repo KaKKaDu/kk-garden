@@ -1,16 +1,12 @@
 import type { FromZod } from './common.types.js';
 import type {
-  AvatarWorkClaimSchema,
-  AvatarWorkFailureSchema,
-} from '../schemas/models/avatar-work.schema.js';
-import type {
-  ProfileAvatarUploadResultSchema,
-  ProfileAvatarUploadSessionSchema,
-} from '../schemas/models/profile-avatar-upload-session.schema.js';
-import type {
   AvatarCleanupJobSchema,
   AvatarCleanupTargetSchema,
-} from '../schemas/models/avatar-cleanup-job.schema.js';
+  AvatarWorkClaimSchema,
+  AvatarWorkFailureSchema,
+  ProfileAvatarUploadResultSchema,
+  ProfileAvatarUploadSessionSchema,
+} from '../schemas/index.js';
 
 export type AvatarWorkClaim = FromZod<typeof AvatarWorkClaimSchema>;
 export type AvatarWorkFailure = FromZod<typeof AvatarWorkFailureSchema>;

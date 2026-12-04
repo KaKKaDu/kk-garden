@@ -7,36 +7,17 @@ const WHITE = '#ffffff';
 const NORMAL_TEXT_CONTRAST = 4.5;
 const UI_BOUNDARY_CONTRAST = 3;
 
+export const DEFAULT_PROFILE_ACCENT_HEX = '#7DBE5E';
+
 type Rgb = readonly [red: number, green: number, blue: number];
 
-export interface ProfilePalette {
+export type ProfilePalette = {
   accent: string;
   onAccent: string;
   accentText: string;
   accentBorder: string;
   surface: string;
   onSurface: string;
-}
-
-export const DEFAULT_PROFILE_ACCENT_HEX = '#7DBE5E';
-
-export const createProfilePalette = (
-  accentHex: string = DEFAULT_PROFILE_ACCENT_HEX
-): ProfilePalette => {
-  const accent = ProfileAccentHexSchema.parse(accentHex);
-  const onAccent =
-    contrastRatio(BLACK, accent) >= contrastRatio(WHITE, accent)
-      ? BLACK
-      : WHITE;
-
-  return {
-    accent,
-    onAccent,
-    accentText: deriveForeground(accent, NORMAL_TEXT_CONTRAST),
-    accentBorder: deriveForeground(accent, UI_BOUNDARY_CONTRAST),
-    surface: SURFACE,
-    onSurface: ON_SURFACE,
-  };
 };
 
 const deriveForeground = (accent: string, minimumContrast: number): string => {
@@ -94,3 +75,22 @@ const hexToRgb = (hex: string): Rgb => [
   Number.parseInt(hex.slice(3, 5), 16),
   Number.parseInt(hex.slice(5, 7), 16),
 ];
+
+export const createProfilePalette = (
+  accentHex: string = DEFAULT_PROFILE_ACCENT_HEX
+): ProfilePalette => {
+  const accent = ProfileAccentHexSchema.parse(accentHex);
+  const onAccent =
+    contrastRatio(BLACK, accent) >= contrastRatio(WHITE, accent)
+      ? BLACK
+      : WHITE;
+
+  return {
+    accent,
+    onAccent,
+    accentText: deriveForeground(accent, NORMAL_TEXT_CONTRAST),
+    accentBorder: deriveForeground(accent, UI_BOUNDARY_CONTRAST),
+    surface: SURFACE,
+    onSurface: ON_SURFACE,
+  };
+};
