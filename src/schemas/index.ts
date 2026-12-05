@@ -211,11 +211,5 @@ export type {
   AssignCancelRequest,
 } from './routes/assign/assign-cancel.schema.js';
 
-export {
-  VerifyRootResponseSchema,
-  VerifyRootRequestSchema,
-} from './routes/verify/verify-root.schema.js';
-export type {
-  VerifyRootResponse,
-  VerifyRootRequest,
-} from './routes/verify/verify-root.schema.js';
+export { VerifyRootResponseSchema } from './routes/verify/verify-root.schema.js';
+export type { VerifyRootResponse } from './routes/verify/verify-root.schema.js';

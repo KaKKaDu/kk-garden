@@ -54,7 +54,9 @@ three results:
 - `failed`: the check did not pass.
 - `blocked`: the check could not run, because something it needs is missing.
 
-The response also gives the share of successful points as a percentage.
+The verification request has no body: the server always checks the signed-in user, so
+nobody can check someone else's account. The response also gives the share of successful
+points as a percentage.
 
 A user has a role, `admin` or `user`, and a status, `active`, `suspended`, `inactive` or
 `deleted`. To delete an account, the client must send the word `DELETE`.
