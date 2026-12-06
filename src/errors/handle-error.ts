@@ -22,6 +22,14 @@ const getErrorStatus = (error: object): number => {
   return 500;
 };
 
+const toSafeJson = (value: unknown): string => {
+  try {
+    return JSON.stringify(value);
+  } catch {
+    return String(value);
+  }
+};
+
 export const handleError = <Data extends DataObject = DataObject>(
   e: unknown
 ): SuccessData<false, Data> => {
@@ -48,11 +56,11 @@ export const handleError = <Data extends DataObject = DataObject>(
     if ('message' in e && typeof e.message === 'string') {
       message = e.message;
     } else if ('data' in e) {
-      message = JSON.stringify(e.data);
+      message = toSafeJson(e.data);
     } else if ('description' in e) {
-      message = JSON.stringify(e.description);
+      message = toSafeJson(e.description);
     } else {
-      message = JSON.stringify(e);
+      message = toSafeJson(e);
     }
   } else if (e && typeof e === 'string') {
     message = e;
@@ -60,7 +68,7 @@ export const handleError = <Data extends DataObject = DataObject>(
   return {
     success: false,
     errors: [
-      new AppError({ message, status: statusCode, context: JSON.stringify(e) }),
+      new AppError({ message, status: statusCode, context: toSafeJson(e) }),
     ],
   };
 };

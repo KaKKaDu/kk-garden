@@ -53,7 +53,7 @@ describe('handleError', () => {
     expect(handleError('').errors[0]?.message).toBe('Unknown error');
   });
 
-  it.failing('does not throw for an object that refers to itself', () => {
+  it('does not throw for an object that refers to itself', () => {
     const circular: Record<string, unknown> = { message: 'Loop' };
     circular.self = circular;
 
