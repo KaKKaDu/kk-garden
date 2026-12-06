@@ -1,20 +1,20 @@
 import { z } from 'zod';
 
-export const GridDrawerElementIdSchema = z.string();
+export const GridDrawerElementIdSchema = z.string().min(1);
 
-export const SignatureIdSchema = z.string();
+export const SignatureIdSchema = z.string().min(1);
 
-export const VisualisationIdSchema = z.string();
+export const VisualisationIdSchema = z.string().min(1);
 
-export const VisualisationPendingIdSchema = z.string();
+export const VisualisationPendingIdSchema = z.string().min(1);
 
-export const ProfileAvatarUploadIdSchema = z.string();
+export const ProfileAvatarUploadIdSchema = z.string().min(1);
 
 export const AvatarCleanupJobIdSchema = z.string().min(1);
 
-export const UserIdSchema = z.string();
+export const UserIdSchema = z.string().min(1);
 
-export const OwnershipIdSchema = z.string();
+export const OwnershipIdSchema = z.string().min(1);
 
 export const GardenPaymentIdSchema = z.string().min(1);
 

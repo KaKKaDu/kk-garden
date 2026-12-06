@@ -19,10 +19,12 @@ describe('id schemas', () => {
     expect(GardenPaymentIdSchema.safeParse(null).success).toBe(false);
   });
 
-  it('reject empty ids where an id must be present', () => {
+  it('reject empty ids', () => {
     expect(AvatarCleanupJobIdSchema.safeParse('').success).toBe(false);
     expect(GardenPaymentIdSchema.safeParse('').success).toBe(false);
     expect(GardenShareRequestIdSchema.safeParse('').success).toBe(false);
     expect(GardenShareGrantIdSchema.safeParse('').success).toBe(false);
+    expect(UserIdSchema.safeParse('').success).toBe(false);
+    expect(VisualisationIdSchema.safeParse('').success).toBe(false);
   });
 });

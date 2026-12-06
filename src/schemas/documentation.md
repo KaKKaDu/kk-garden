@@ -30,8 +30,9 @@ schemas and one for types.
 2. `FromZod` derives the TypeScript type from that schema, so the type is never
    written by hand.
 3. Each kind of record has its own ID schema, such as `UserIdSchema` or
-   `OwnershipIdSchema`. Other schemas refer to these instead of repeating the
-   rule.
+   `OwnershipIdSchema`. Every ID must contain at least one character, so an empty
+   ID fails early with a validation error. Other schemas refer to these instead
+   of repeating the rule.
 4. `addId` and `addMongoId` add an `id` or a database `_id` field to a schema.
 5. `src/schemas/index.ts` and `src/types/index.ts` decide what other repositories
    may import.
