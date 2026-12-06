@@ -31,7 +31,9 @@ package, so a failure keeps its meaning from the database to the screen.
 3. `handleError` keeps an existing `AppError` as it is. For any other value it
    creates an `AppError` with a message and an HTTP status. The status comes from
    the value's `status`, `statusCode` or `code` field when that field is a number
-   from 400 to 599. Otherwise it is 500.
+   from 400 to 599. Otherwise it is 500. A value that cannot be written as JSON,
+   such as an object that refers to itself, is written as plain text instead, so
+   `handleError` itself never throws.
 4. The caller checks `success` before it uses the data.
 5. At the HTTP boundary, the server turns a failed result into an
    `ErrorResponse` with a status code, a message and an optional context.
