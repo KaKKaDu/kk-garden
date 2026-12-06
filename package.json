@@ -8,6 +8,7 @@
   "scripts": {
     "check": "tsc --noEmit -p tsconfig.build.json",
     "build": "tsx scripts/build.ts",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js",
     "release": "tsx scripts/release.ts",
     "copy-assets": "cpy 'src/assets/spritesheets/**/*' dist/assets/spritesheets && cpy 'src/globals.d.ts' dist/",
     "format": "prettier --write ."
@@ -49,9 +50,13 @@
     "zod": "^4.4.3"
   },
   "devDependencies": {
+    "@jest/globals": "^30.5.2",
+    "@swc/core": "^1.16.30",
+    "@swc/jest": "^0.2.39",
     "@types/node": "^25.9.3",
     "chalk": "^5.6.2",
     "cpy-cli": "^7.0.0",
+    "jest": "^30.5.2",
     "ora": "^9.4.0",
     "prettier": "^3.8.3",
     "tsx": "^4.22.4",
