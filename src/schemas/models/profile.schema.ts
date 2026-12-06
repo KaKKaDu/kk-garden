@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { PROFILE_LOOKUP_CODE_LENGTH } from '../../constants/profile-rules.js';
 import { UserIdSchema } from './id.schemas.js';
 
 export const ProfileDisplayNameSchema = z
@@ -48,7 +49,7 @@ export const ProfileLookupCodeSchema = z
   .string()
   .trim()
   .toUpperCase()
-  .regex(/^[A-HJKMNP-Z2-9]{16}$/);
+  .regex(new RegExp(`^[A-HJKMNP-Z2-9]{${PROFILE_LOOKUP_CODE_LENGTH}}$`));
 
 export const ProfileSchema = z
   .object({

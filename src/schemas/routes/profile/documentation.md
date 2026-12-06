@@ -5,6 +5,7 @@ chapter: implementation
 order: 170
 files:
   - src/constants/profile-palette.ts
+  - src/constants/profile-rules.ts
   - src/schemas/models/avatar-cleanup-job.schema.ts
   - src/schemas/models/avatar-work.schema.ts
   - src/schemas/models/profile-accent-projection.schema.ts
@@ -31,6 +32,10 @@ colours that go with the accent colour.
 
 **Profile.** A display name has 1 to 40 characters and a text has up to 280. A lookup code has
 16 characters and leaves out letters and digits that are easy to confuse, such as O and 0.
+The code length and the allowed avatar types and size are exported from
+`@kk-garden/shared/constants` as `PROFILE_LOOKUP_CODE_LENGTH`, `PROFILE_AVATAR_CONTENT_TYPES` and
+`PROFILE_AVATAR_MAX_BYTE_SIZE`. The schemas are built from them, so the client can use the same
+values for its fields and hints.
 
 **Accent colour.** `createProfilePalette` takes one colour and returns a set of colours that can be
 used together. If the accent is too light to read on white, the function darkens it until the

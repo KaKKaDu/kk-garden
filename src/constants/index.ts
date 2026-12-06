@@ -19,3 +19,8 @@ export {
   DEFAULT_PROFILE_ACCENT_HEX,
   type ProfilePalette,
 } from './profile-palette.js';
+export {
+  PROFILE_LOOKUP_CODE_LENGTH,
+  PROFILE_AVATAR_CONTENT_TYPES,
+  PROFILE_AVATAR_MAX_BYTE_SIZE,
+} from './profile-rules.js';

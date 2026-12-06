@@ -1,11 +1,15 @@
 import { z } from 'zod';
+import {
+  PROFILE_AVATAR_CONTENT_TYPES,
+  PROFILE_AVATAR_MAX_BYTE_SIZE,
+} from '../../../constants/profile-rules.js';
 import type { FromZod } from '../../../types/common.types.js';
 import { ProfileAvatarUploadIdSchema } from '../../models/id.schemas.js';
 
 export const ProfileAvatarUploadRequestSchema = z
   .object({
-    contentType: z.enum(['image/jpeg', 'image/png', 'image/webp']),
-    byteSize: z.number().int().positive().max(5_000_000),
+    contentType: z.enum(PROFILE_AVATAR_CONTENT_TYPES),
+    byteSize: z.number().int().positive().max(PROFILE_AVATAR_MAX_BYTE_SIZE),
   })
   .strict();
 
